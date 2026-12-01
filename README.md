@@ -2,7 +2,7 @@
 
 PWA de finanças pessoais com **saldo diário projetado**. Você lança entradas, saídas, gastos do dia a dia, economias e compras no cartão; o app mostra o saldo de cada dia daqui pra frente, com os dias negativos em vermelho e os de saldo baixo em amarelo — e dá pra testar "se eu comprar isso e segurar os gastos nos próximos dias, o saldo volta?".
 
-**Demo:** _link da Vercel_ — sem login, com dados fictícios salvos só no seu navegador.
+**Demo:** [saldo-em-dia-eight.vercel.app](https://saldo-em-dia-eight.vercel.app) — sem login, com dados fictícios salvos só no seu navegador.
 
 ## Funcionalidades
 
