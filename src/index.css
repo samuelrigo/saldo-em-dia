@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+/* identidade "saldo em dia": cinzas puxados pro roxo */
+@theme {
+  --color-zinc-950: #0f0a1a;
+  --color-zinc-900: #18122a;
+  --color-zinc-800: #261d3d;
+  --color-zinc-700: #3a3058;
+}
+@custom-variant dark (&:where(.dark, .dark *));
+
+html, body, #root { height: 100%; }
+body { @apply bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.num { font-variant-numeric: tabular-nums; }
+
+@keyframes entra-dir { from { opacity: .4; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes entra-esq { from { opacity: .4; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { [class*='animate-[entra'] { animation: none !important; } }
