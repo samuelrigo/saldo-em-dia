@@ -4,6 +4,7 @@ import { paraInput, parseValor } from '../core/money';
 import { hoje } from '../core/dates';
 import { baixarArquivo, gerarBackup, lerBackup, lerCSV } from '../data/backup';
 import { novoId, useStore } from '../store';
+import { dadosDemo } from '../data/demo';
 import { CampoData, Modal, btnPrim, btnSec, input, label } from './ui';
 import { supabase } from '../data/supabase';
 
@@ -16,6 +17,14 @@ export function ConfigModal({ onFechar }: { onFechar: () => void }) {
   const [guardado, setGuardado] = useState(paraInput(config.economiasIniciaisCentavos ?? 0));
   const [msg, setMsg] = useState('');
   const [pendente, setPendente] = useState<Backup | null>(null);
+  const [resetando, setResetando] = useState(false);
+  const ehDemo = import.meta.env.MODE === 'demo';
+  // demo: volta para os dados de exemplo (só neste navegador)
+  const restaurarExemplo = async () => {
+    const d = dadosDemo(hoje(), novoId);
+    await substituirTudo(d.config, d.lancamentos, d.tags, []);
+    onFechar();
+  };
   const jsonRef = useRef<HTMLInputElement>(null);
   const csvRef = useRef<HTMLInputElement>(null);
 
@@ -122,6 +131,27 @@ export function ConfigModal({ onFechar }: { onFechar: () => void }) {
           <input ref={jsonRef} type="file" accept=".json,application/json" hidden onChange={(e) => e.target.files?.[0] && importarJSON(e.target.files[0])} />
           <input ref={csvRef} type="file" accept=".csv,text/csv" hidden onChange={(e) => e.target.files?.[0] && importarCSV(e.target.files[0])} />
         </div>
+
+        {ehDemo && (
+          <>
+            <hr className="border-zinc-200 dark:border-zinc-800" />
+            <div>
+              <h3 className="mb-1 text-sm font-semibold">dados de exemplo</h3>
+              <p className="mb-3 text-xs text-zinc-500">bagunçou a demo? volte para os dados fictícios do início. só muda neste navegador.</p>
+              {resetando ? (
+                <div className="rounded-lg border border-amber-500/60 bg-amber-500/10 p-3 text-sm">
+                  <p className="mb-2">apagar tudo o que você mudou e restaurar os dados de exemplo?</p>
+                  <div className="flex gap-2">
+                    <button className={btnPrim} onClick={restaurarExemplo}>restaurar</button>
+                    <button className={btnSec} onClick={() => setResetando(false)}>cancelar</button>
+                  </div>
+                </div>
+              ) : (
+                <button className={btnSec} onClick={() => setResetando(true)}>restaurar dados de exemplo</button>
+              )}
+            </div>
+          </>
+        )}
 
         <hr className="border-zinc-200 dark:border-zinc-800" />
         <button className={btnSec} onClick={alternarTema}>alternar tema claro/escuro</button>
