@@ -186,7 +186,7 @@ export default function App({ conta, onSair, onEditarPerfil }: PropsApp) {
   }, [nadaAberto, mes, irPara]);
 
   const diaAberto: Dia | undefined =
-    aberto.kind === 'dia' ? dias.find((d) => d.data === aberto.data) ?? diasHorizonte.find((d) => d.data === aberto.data) : undefined;
+    aberto.kind === 'dia' ? diasTodos.find((d) => d.data === aberto.data) ?? dias.find((d) => d.data === aberto.data) ?? diasHorizonte.find((d) => d.data === aberto.data) : undefined;
   const fechar = () => setAberto({ kind: 'nenhum' });
 
   if (!pronto) return <div className="p-6 text-zinc-500">carregando…</div>;
